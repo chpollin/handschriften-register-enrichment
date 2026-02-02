@@ -1,0 +1,9 @@
+## Aufgabenstellung
+
+Im Handschriftenportal liegen die Register von über 300 OCR-erfassten gedruckten Katalogen bereits in Tabellenform vor. Diese Registertabellen sollen in zwei Schritten angereichert werden. Die Dateinamen der vorliegenden Arbeitsdateien (z.B. `M_SB_Kat_5_8_KRZ_Schritt_1.xlsx`, `M_SB_Kat_5_8_KRZ_Schritt_2.xlsx`) deuten darauf hin, dass die Verarbeitung bereits in einer mehrstufigen Pipeline mit Excel-Dateien organisiert ist.
+
+Im ersten Schritt (Klassifikation) soll jeder Registereintrag einer Entitätskategorie zugeordnet werden (PER, GEO, SOZ, SBG), wobei Einträge, die Orts- und Institutionsinformation kombinieren, nach Möglichkeit aufgetrennt werden sollen. Im zweiten Schritt (Identifikation) sollen die klassifizierten Entitäten, wo möglich, mit Normdaten verknüpft werden.
+
+Methodisch wird ein Verfahren gesucht, das einem LLM eine vollständige Tabelle im XLSX-Format übergibt und eine angereicherte Tabelle mit zusätzlichen Spalten (Kategorie, Normdaten-ID, ggf. Konfidenzwert) zurückerhält, statt zellenweise vorgehen zu müssen. Offen ist, welches Modell sich für diese Aufgabe derzeit am besten eignet.
+
+Für eine belastbare Empfehlung fehlen noch drei Angaben. Erstens der typische Umfang der Tabellen (Zeilenanzahl, Spaltenstruktur), da dies bestimmt, ob ein LLM die Tabelle im Ganzen verarbeiten kann oder Chunking nötig wird. Zweitens die genaue gewünschte Ausgabestruktur der angereicherten Tabelle. Drittens die Qualitätsschwelle, also ob ein halbautomatisches Verfahren mit manueller Nachprüfung akzeptabel ist oder ob die Ergebnisse ohne Nachbearbeitung produktiv eingesetzt werden sollen.
