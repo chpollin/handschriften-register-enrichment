@@ -24,7 +24,7 @@ from pathlib import Path
 # =============================================================================
 
 # API-Key hier eintragen:
-ANTHROPIC_API_KEY = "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"
+ANTHROPIC_API_KEY = ""
 
 # Modell: Claude Haiku 4.5
 MODEL = "claude-haiku-4-5-20251001"
