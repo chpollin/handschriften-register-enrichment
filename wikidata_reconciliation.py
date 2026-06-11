@@ -14,6 +14,7 @@ Kategorien und ihre Wikidata-Typen (verifiziert):
 - TIT → Q7725634 (literary work), Q37484 (epic poem), Q185363 (chronicle), Q208628 (hagiography)
 """
 
+import os
 import pandas as pd
 import requests
 import json
@@ -24,7 +25,7 @@ from pathlib import Path
 # KONFIGURATION
 # =============================================================================
 
-ANTHROPIC_API_KEY = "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"
+ANTHROPIC_API_KEY = os.environ["ANTHROPIC_API_KEY"]
 MODEL = "claude-haiku-4-5-20251001"
 
 INPUT_FILE = "schritt1_klassifiziert.csv"

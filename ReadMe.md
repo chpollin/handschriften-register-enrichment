@@ -30,10 +30,10 @@ pip install pandas openpyxl anthropic requests
 
 ## Konfiguration
 
-API-Key in den Skripten eintragen:
+API-Key als Umgebungsvariable setzen:
 
-```python
-ANTHROPIC_API_KEY = "sk-ant-..."
+```powershell
+$env:ANTHROPIC_API_KEY = "sk-ant-..."
 ```
 
 ## Verwendung

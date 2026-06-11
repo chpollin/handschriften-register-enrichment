@@ -14,6 +14,7 @@ Kategorien:
 - TIT: Titel/Werke
 """
 
+import os
 import pandas as pd
 import json
 import time
@@ -23,8 +24,7 @@ from pathlib import Path
 # KONFIGURATION
 # =============================================================================
 
-# API-Key hier eintragen:
-ANTHROPIC_API_KEY = ""
+ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 
 # Modell: Claude Haiku 4.5
 MODEL = "claude-haiku-4-5-20251001"
@@ -220,9 +220,8 @@ def verarbeite_katalog(input_path, output_csv, output_xlsx):
     print(f"  -> {len(df)} Zeilen geladen")
 
     # Prüfe API-Key
-    if ANTHROPIC_API_KEY == "HIER_API_KEY_EINTRAGEN":
-        print("\n❌ FEHLER: Bitte API-Key in der Datei eintragen!")
-        print("   Öffne klassifikation.py und setze ANTHROPIC_API_KEY")
+    if not ANTHROPIC_API_KEY:
+        print("\n❌ FEHLER: Umgebungsvariable ANTHROPIC_API_KEY ist nicht gesetzt!")
         return None
 
     # Verarbeite in Chunks
